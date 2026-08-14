@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Interview and Hiring Guide Review</title>
+<style>
+  :root {
+    --ink: #555555;
+    --paper: #e5e5e5;
+    --line: #d5d5d5;
+    --accent: #d9631e;
+    --accent-soft: #fdf0e6;
+    --muted: #a0a0a0;
+    --card: #f2f2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+    line-height: 1.5;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 6px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    width: auto;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .count-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 28px;
+  }
+  .count-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .count-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  label {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    margin-top: 22px;
+  }
+  input, textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  button {
+    margin-top: 30px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .note {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-align: center;
+  }
+  .done {
+    text-align: center;
+    padding: 40px 10px;
+  }
+  .done h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .done p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .error {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #a13d3d;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .response-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .response-name {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .response-date {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .response-field {
+    margin-bottom: 12px;
+  }
+  .response-field:last-child {
+    margin-bottom: 0;
+  }
+  .response-field-label {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .response-field-text {
+    font-size: 15px;
+    white-space: pre-wrap;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px 10px;
+    color: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+  }
+  .lock-screen {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .lock-screen p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="card" id="app">
+  <div class="eyebrow">Manager Interview &amp; Hiring Guide</div>
+  <h1>Review &amp; Feedback</h1>
+  <div class="sub">A few minutes of your read helps sharpen this guide before it rolls out.</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabSurvey" onclick="showTab('survey')">Give feedback</button>
+    <button class="tab-btn" id="tabResponses" onclick="showTab('responses')">View responses</button>
+  </div>
+
+  <div id="surveyTab">
+    <div class="count-row">
+      <span class="count-num" id="countNum">–</span>
+      <span class="count-label">total people completed</span>
+    </div>
+
+    <div id="formSection">
+      <label for="name">Your name</label>
+      <input type="text" id="name" placeholder="e.g. Jordan Smith">
+
+      <label for="likes">What do you like about the guide?</label>
+      <textarea id="likes" placeholder="What's working well..."></textarea>
+
+      <label for="changes">What would you change about the guide?</label>
+      <textarea id="changes" placeholder="Edits, gaps, or things you'd do differently..."></textarea>
+
+      <label for="other">Any other feedback, questions, or concerns?</label>
+      <textarea id="other" placeholder="Anything else on your mind..."></textarea>
+
+      <div class="error" id="errorMsg" style="display:none;"></div>
+      <button id="submitBtn">Submit review</button>
+    </div>
+
+    <div id="doneSection" style="display:none;" class="done">
+      <h2>Thanks, <span id="doneName"></span>.</h2>
+      <p>Your response has been recorded.</p>
+    </div>
+  </div>
+
+  <div id="responsesTab" style="display:none;">
+    <div id="lockScreen" class="lock-screen">
+      <p>This section is for the guide owner only.</p>
+      <label for="passcodeInput">Enter passcode</label>
+      <input type="password" id="passcodeInput" placeholder="••••">
+      <div class="error" id="passcodeError" style="display:none;"></div>
+      <button id="unlockBtn">Unlock</button>
+    </div>
+    <div id="responsesList" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+  const COUNT_KEY = "interview-guide-poll:completed-count";
+  const RESPONSES_INDEX_KEY = "interview-guide-poll:responses-index";
+  const ADMIN_PASSCODE = "202505"; // TODO: change this to your own passcode
+
+  let unlocked = false;
+
+  function showTab(tab) {
+    document.getElementById('surveyTab').style.display = tab === 'survey' ? 'block' : 'none';
+    document.getElementById('responsesTab').style.display = tab === 'responses' ? 'block' : 'none';
+    document.getElementById('tabSurvey').classList.toggle('active', tab === 'survey');
+    document.getElementById('tabResponses').classList.toggle('active', tab === 'responses');
+    if (tab === 'responses' && unlocked) loadResponses();
+  }
+
+  document.getElementById('unlockBtn').addEventListener('click', () => {
+    const val = document.getElementById('passcodeInput').value;
+    const errEl = document.getElementById('passcodeError');
+    if (val === ADMIN_PASSCODE) {
+      unlocked = true;
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('responsesList').style.display = 'block';
+      loadResponses();
+    } else {
+      errEl.textContent = 'Incorrect passcode.';
+      errEl.style.display = 'block';
+    }
+  });
+
+  async function loadCount() {
+    try {
+      const result = await window.storage.get(COUNT_KEY, true);
+      const n = result ? parseInt(result.value, 10) : 0;
+      document.getElementById('countNum').textContent = n;
+    } catch (e) {
+      document.getElementById('countNum').textContent = 0;
+    }
+  }
+
+  async function incrementCount() {
+    try {
+      const result = await window.storage.get(COUNT_KEY, true);
+      const n = result ? parseInt(result.value, 10) : 0;
+      const next = n + 1;
+      await window.storage.set(COUNT_KEY, String(next), true);
+      document.getElementById('countNum').textContent = next;
+    } catch (e) {
+      console.error('Storage error', e);
+    }
+  }
+
+  async function saveResponse(entry) {
+    const id = 'resp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    await window.storage.set(id, JSON.stringify(entry), true);
+
+    let indexResult;
+    try {
+      indexResult = await window.storage.get(RESPONSES_INDEX_KEY, true);
+    } catch (e) {
+      indexResult = null;
+    }
+    const ids = indexResult ? JSON.parse(indexResult.value) : [];
+    ids.push(id);
+    await window.storage.set(RESPONSES_INDEX_KEY, JSON.stringify(ids), true);
+  }
+
+  async function loadResponses() {
+    const listEl = document.getElementById('responsesList');
+    listEl.innerHTML = '<div class="empty-state">Loading...</div>';
+
+    let indexResult;
+    try {
+      indexResult = await window.storage.get(RESPONSES_INDEX_KEY, true);
+    } catch (e) {
+      indexResult = null;
+    }
+    const ids = indexResult ? JSON.parse(indexResult.value) : [];
+
+    if (ids.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">No responses yet.</div>';
+      return;
+    }
+
+    const entries = [];
+    for (const id of ids) {
+      try {
+        const r = await window.storage.get(id, true);
+        if (r) entries.push(JSON.parse(r.value));
+      } catch (e) {
+        // skip missing/corrupt entries
+      }
+    }
+
+    entries.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    listEl.innerHTML = '';
+    entries.forEach(entry => {
+      const div = document.createElement('div');
+      div.className = 'response-card';
+      const dateStr = entry.timestamp ? new Date(entry.timestamp).toLocaleString() : '';
+      div.innerHTML = `
+        <div class="response-name">${escapeHtml(entry.name)}</div>
+        <div class="response-date">${escapeHtml(dateStr)}</div>
+        <div class="response-field">
+          <div class="response-field-label">What they like</div>
+          <div class="response-field-text">${escapeHtml(entry.likes || '(none provided)')}</div>
+        </div>
+        <div class="response-field">
+          <div class="response-field-label">What they would change</div>
+          <div class="response-field-text">${escapeHtml(entry.changes || '(none provided)')}</div>
+        </div>
+        <div class="response-field">
+          <div class="response-field-label">Other feedback / questions / concerns</div>
+          <div class="response-field-text">${escapeHtml(entry.other || '(none provided)')}</div>
+        </div>
+      `;
+      listEl.appendChild(div);
+    });
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', async () => {
+    const name = document.getElementById('name').value.trim();
+    const likes = document.getElementById('likes').value.trim();
+    const changes = document.getElementById('changes').value.trim();
+    const other = document.getElementById('other').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+
+    if (!name) {
+      errorMsg.textContent = 'Please enter your name.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+    if (!likes && !changes && !other) {
+      errorMsg.textContent = 'Please fill in at least one feedback section before submitting.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+    errorMsg.style.display = 'none';
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+
+    await incrementCount();
+    await saveResponse({ name, likes, changes, other, timestamp: Date.now() });
+
+    document.getElementById('doneName').textContent = name;
+    document.getElementById('formSection').style.display = 'none';
+    document.getElementById('doneSection').style.display = 'block';
+    submitBtn.disabled = false;
+  });
+
+  loadCount();
+</script>
+</body>
+</html>
